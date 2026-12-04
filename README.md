@@ -192,9 +192,62 @@ deb file:///srv/repo/alse17/mirror/dl.astralinux.ru/astra/frozen/1.7_x86-64/1.7.
 EOF
 ```
 
+## Диски
 
+### LVM
 
+Установка lvm2
 
+```bash
+sudo apt update && sudo apt install -y lvm2
+```
+
+Создание физического тома (Physical Volume):
+
+```bash
+sudo pvcreate /dev/sdb
+```
+
+Создание группы томов (VG)
+
+```bash
+sudo vgcreate vg_data /dev/sdb
+```
+
+Создание логического тома (LV)
+
+```bash
+sudo lvcreate -l 100%FREE -n lv_storage vg_data
+```
+
+или
+
+```bash
+sudo lvcreate -L 5G -n lv_storage vg_data
+```
+
+Создать файловую систему (например, ext4)
+
+```bash
+sudo mkfs.ext4 /dev/vg_data/lv_storage
+```
+
+UUID нового раздела
+
+```bash
+sudo blkid /dev/vg_data/lv_storage
+```
+или
+
+```bash
+lsblk -f /dev/vg_data/lv_storage
+```
+
+Добавьте строку в /etc/fstab
+
+```bash
+UUID=  /mnt/data  ext4  defaults  0  2
+```
 
 
 
