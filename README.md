@@ -249,7 +249,35 @@ lsblk -f /dev/vg_data/lv_storage
 UUID=  /mnt/data  ext4  defaults  0  2
 ```
 
+#### Расширить LVM за счет нового диска.
 
+Создание физического тома (Physical Volume) на новом диске
+
+```bash
+sudo pvcreate /dev/sdc
+```
+Добавление диска в группу томов vg_data
+
+```bash
+sudo vgextend vg_data /dev/sdc
+```
+
+Расширение логического тома и файловой системы
+
+```bash
+sudo lvextend -r -l +100%FREE /dev/vg_data/lv_storage
+```
+
+или если нужно расширить на часть диска
+
+```bash
+sudo lvextend -r -L +20G /dev/vg_data/lv_storage
+```
+                                                                                                                                                                          
+Проверить свободный остаток
+```bash
+sudo vgs
+```
 
 
 
