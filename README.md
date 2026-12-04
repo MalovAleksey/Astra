@@ -290,6 +290,18 @@ sudo lvextend -r -L +20G /dev/vg_data/lv_storage
 sudo vgs
 ```
 
+### Мандатный доступ и целостность
+```bash
+
+```
+
+```bash
+pdpl-user -i 63 user1
+```
+
+```bash
+usermod -aG astra-admin,sudo user1
+```
 
 
 
