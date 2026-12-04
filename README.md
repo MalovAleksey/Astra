@@ -194,6 +194,12 @@ EOF
 
 ## Диски
 
+Если система не видит новый диск
+```bash
+echo 1 | sudo tee /sys/bus/pci/rescan
+```
+
+
 ### LVM
 
 Установка lvm2
@@ -248,6 +254,11 @@ lsblk -f /dev/vg_data/lv_storage
 ```bash
 UUID=  /mnt/data  ext4  defaults  0  2
 ```
+```bash
+systemctl daemon-reload
+mount -a
+```
+
 
 #### Расширить LVM за счет нового диска.
 
