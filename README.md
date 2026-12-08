@@ -303,6 +303,44 @@ pdpl-user -i 63 user1
 usermod -aG astra-admin,sudo user1
 ```
 
+Проверка общего статуса МКЦ
+```bash
+sudo astra-mic-control status
+```
+Проверка расширенного режима.
+```bash
+sudo astra-strictmode-control status
+```
+Включить\отключить
+```bash
+sudo astra-mic-control enable
+```
+```bash
+sudo astra-mic-control disable
+```
+Проверка настроек пользователя
+```bash
+sudo pdpl-user root
+```
+Просмотр метки файла или папки.
+
+```bash
+pdp-ls -la /etc/hosts
+```
+Установка уровня целостности на файл.
+```bash
+sudo pdpl-file -i 63 /etc/hosts
+```
+Проверка уровней запущенных процессов.
+
+```bash
+pdpl-ps
+
+
+
+
+
+
 
 
 
