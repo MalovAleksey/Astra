@@ -354,6 +354,15 @@ gostsumm -d /dev/sr0
 ```bash
 apt update && apt install -y whois
 ```
+**Создать пользователя**
+```bash
+useradd -m -s /bin/bash -G sudo,docker -p '$PASS_HASH' user_name
+```
+
+**Смена пароля пользователя**
+```bash
+usermod -p 'hash_passsword' user_name
+```
 
 
 
