@@ -292,7 +292,7 @@ sudo vgs
 
 ### Мандатный доступ и целостность
 ```bash
-
+pdp-id
 ```
 
 ```bash
@@ -335,7 +335,7 @@ sudo pdpl-file -i 63 /etc/hosts
 
 ```bash
 pdpl-ps
-
+```
 
 ### Обновление с диска
 
