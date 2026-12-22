@@ -350,10 +350,10 @@ apt-cdrom -m add && apt update && apt dist-upgrade
 gostsumm -d /dev/sr0
 ```
 
-
-
-
-
+**Установить mkpasswd**
+```bash
+apt update && apt install -y whois
+```
 
 
 
