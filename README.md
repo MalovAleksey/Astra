@@ -337,8 +337,18 @@ sudo pdpl-file -i 63 /etc/hosts
 pdpl-ps
 
 
+### Обновление с диска
 
+```
+mount /путь/к/файлу.iso /media/cdrom
+```
 
+```bash
+apt-cdrom -m add && apt update && apt dist-upgrade
+```
+```bash
+gostsumm -d /dev/sr0
+```
 
 
 
