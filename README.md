@@ -354,6 +354,15 @@ gostsumm -d /dev/sr0
 ```bash
 apt update && apt install -y whois
 ```
+```bash
+mkpasswd -m sha-512
+```
+
+**Сгенерировать пароль**
+```bash
+pwgen -s -y -1 16 1
+```
+
 **Создать пользователя**
 ```bash
 useradd -m -s /bin/bash -G sudo,docker -p '$PASS_HASH' user_name
@@ -364,5 +373,12 @@ useradd -m -s /bin/bash -G sudo,docker -p '$PASS_HASH' user_name
 usermod -p 'hash_passsword' user_name
 ```
 
+**Зашифровать файл**
+```bash
+gpg -c --cipher-algo AES256 secret.txt
+```
+```bash
+gpg -d secret.txt.gpg > secret.txt
+```
 
 
