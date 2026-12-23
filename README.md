@@ -1,4 +1,19 @@
 # Astra
+
+**Настройка сети***
+```bash
+sudo tee /etc/network/interfaces > /dev/null << 'EOF'
+auto lo
+iface lo inet loopback
+
+auto eth0
+iface eth0 inet static
+    address 192.168.1.100
+    netmask 255.255.255.0
+    gateway 192.168.1.1
+    dns-nameservers 8.8.8.8 77.88.8.8
+EOF
+```
 ## Ansible
 
 **Первоначальная настройка**
